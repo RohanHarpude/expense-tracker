@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Expense Tracker</h1>
+        <p>Track your expenses. Understand your spending.</p>
+    </header>
+
+    <main>
+        <section id="summary" >
+            
+
+
+           
+
+
+                <div class="summary-card expense-card">
+                    <p class="summary-label">Total Expenses</p>
+
+                    <h2 class="summary-value">
+                        ₹<span id="total-expenses">0</span>
+                    </h2>
+
+                    <p class="summary-description">All recorded expenses</p>
+
+                </div>
+
+
+                <div class="summary-card transaction-card">
+                    <p class="summary-label"> Total Transactions</p>
+                    
+                    <h2 class="summary-value">
+                        <span id="total-transactions">0</span>
+                    </h2>
+                    
+                    <p class="summary-description">Recorded transactions</p>
+
+                </div>
+
+        </section>
+
+        <section id="add-expense" class="card">
+            <h2>Add New Expense.</h2>
+
+            <form >
+
+                <div class="form-group">
+                    <label for="expense-name">Expense Name</label>
+                    <input type="text" id="expense-name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="amount">Enter Amount</label>
+                    <input type="number" id="amount" min="0.01" step="0.01" required>
+                </div>
+                 
+
+
+                <div class="form-group">
+                    <label for="purpose">Category</label>
+                    <select name="select purpose" id="purpose" required>
+                        <option value="" disabled selected>Select Category</option>
+                        <option value="food">Food</option>
+                        <option value="travel">Travel</option>
+                        <option value="shopping">Shopping</option>
+                        <option value="education">Education</option>
+                        <option value="others">Others</option>
+                    </select>
+                </div>
+                
+
+
+                 <div class="form-group">
+                    <label for="date">Enter the Date</label>
+                    <input type="date" id="date" required>
+                 </div>
+                
+                <div class="form-actions">
+                    <button type="submit" >Add Expense</button>
+                    <button type="button" style="display : none" id="cancel-edit">Cancel Edit</button>
+                </div>
+                
+            </form>
+        </section>
+
+
+        <section id="analytics" class="card">
+
+            <h2>Expense Analytics</h2>
+            <div class="analytics-container">
+
+               <div class="chart-container">
+                 <canvas id="expense-chart"></canvas>
+               </div>
+
+               <div class="analytics-details">
+
+                    <div id="category-breakdown"></div>
+                    <div class="highest-spending">
+
+                        <p>Highest Spending Category</p>
+                        <p id="highest-category"></p>
+                        <p id="highest-amount"></p>
+
+                    </div>
+
+               </div>
+
+            </div>
+        </section>
+
+
+        <section id="transactions" class="card">
+            <h2>Recent Transactions.</h2>
+
+            <label for="search-expense">Search Expense</label>
+            <input type="text" id="search-expense" placeholder="e.g. College Books">
+
+            <label for="category-filter">Filter By Category</label>
+            <select name="Category" id="category-filter">
+
+                <option value="all">All</option>
+                <option value="food">Food</option>
+                <option value="travel">Travel</option>
+                <option value="shopping">Shopping</option>
+                <option value="education">Education</option>
+                <option value="others">Others</option>
+
+            </select>
+
+            <label for="sort-expense">Sort By...</label>
+            <select name="Category" id="sort-expense">
+
+                <option value="default">Default Order</option>
+                <option value="amount-asc">Amount : Low To High</option>
+                <option value="amount-desc">Amount : High To Low</option>
+                <option value="date-desc">Date : Newest First </option>
+                <option value="date-asc">Date : Oldest First</option>
+            </select>
+            
+            <div id="transaction-list"></div>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>
