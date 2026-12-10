@@ -76,3 +76,17 @@ expense-tracker/
 ## Author
 
 Developed as a hands-on web development learning project.
+
+## Screenshots
+
+### Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### Expense Analytics
+
+![Analytics](screenshots/analytics.png)
+
+### Mobile View
+
+![Mobile View](screenshots/mobile.png)
